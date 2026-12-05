@@ -4,7 +4,7 @@ const path = require("path");
 const fs = require("fs");
 const cors = require("cors");
 const app = express();
-const PORT = 8000;
+const PORT = process.env.PORT || 8000;
 const { MongoClient, ObjectId } = require("mongodb");
 
 // SETTING UP MULTER FOR IMAGE UPLOADING
