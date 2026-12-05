@@ -193,9 +193,7 @@ const Home = () => {
         });
 
       setRepoModal(false);
-    } catch (error) {
-      // console.log(error.message);
-    }
+    } catch (error) {}
   };
 
   // FILTER PROJECTS BASED ON TIME

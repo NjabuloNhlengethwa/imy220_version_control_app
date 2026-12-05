@@ -12,10 +12,6 @@ const NewProject = ({
   const [RepoName, setRepoName] = useState("");
   const [RepoLabel, setRepoLabel] = useState("Private");
 
-  // const handleInputChange = (e) => {
-  //     console.log(e)
-  // };
-
   return (
     <div className="newProjectContainer">
       <link

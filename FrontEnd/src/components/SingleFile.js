@@ -79,7 +79,6 @@ const SingleFile = () => {
         const data = await response.json();
         setFileContent(data.content);
       } catch (err) {
-        console.error("Error fetching file:", err);
         setError("Failed to load file content");
         setFileContent(`Error loading file: ${fileName}`);
       } finally {

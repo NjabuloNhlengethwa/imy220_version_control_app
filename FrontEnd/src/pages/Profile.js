@@ -83,7 +83,6 @@ const Profile = () => {
           setFollowers(followersUsers);
         }
       } catch (error) {
-        console.error("Error fetching data:", error);
       } finally {
         setLoading(false);
       }
@@ -129,9 +128,7 @@ const Profile = () => {
       setTimeout(() => {
         setFriendRequestsMessage("");
       }, 4000);
-    } catch (error) {
-      // console.error("Error sending friend request:", error);
-    }
+    } catch (error) {}
   };
 
   // ACCEPT A FRIEND REQUEST
@@ -153,9 +150,7 @@ const Profile = () => {
       if (!response.ok) {
         throw new Error(result.message || "Failed to accept friend request");
       }
-    } catch (error) {
-      console.error("Error accepting friend request:", error);
-    }
+    } catch (error) {}
   };
 
   // DECLINE A FRIEND REQUEST
@@ -184,9 +179,7 @@ const Profile = () => {
           (email) => email !== requesterEmail
         ),
       }));
-    } catch (error) {
-      // console.error("Error declining friend request:", error);
-    }
+    } catch (error) {}
   };
 
   // DELETE PROFILE
@@ -224,9 +217,7 @@ const Profile = () => {
 
       localStorage.clear();
       navigate("/");
-    } catch (error) {
-      console.error("Error deleting profile:", error);
-    }
+    } catch (error) {}
   };
 
   // Load more projects handler

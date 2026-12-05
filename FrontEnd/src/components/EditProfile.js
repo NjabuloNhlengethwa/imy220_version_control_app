@@ -89,7 +89,6 @@ const EditProfile = ({ toggle, user, setUser }) => {
         setMessage(result.error || "Update failed");
       }
     } catch (error) {
-      console.error("Error updating profile:", error);
       setMessage("Update failed. Please try again.");
     }
   };
@@ -176,7 +175,6 @@ const EditProfile = ({ toggle, user, setUser }) => {
         setTimeout(() => setFileMessage(""), 3000);
       }
     } catch (error) {
-      console.error("Upload error:", error);
       setFileMessage("Upload failed. Please try again.");
       setPreviewUrl(formData.profileImage);
       setTimeout(() => setFileMessage(""), 3000);

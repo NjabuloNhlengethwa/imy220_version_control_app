@@ -75,7 +75,6 @@ const Project = () => {
         const userData = await userResponse.json();
         setRepoUser(userData);
       } catch (error) {
-        console.error("Error fetching data:", error);
       } finally {
         setLoading(false);
       }
@@ -167,8 +166,6 @@ const Project = () => {
         timeOutFunc();
       }
     } catch (error) {
-      console.error("Upload error:", error);
-
       setMessage("Upload failed. Please try again.");
       timeOutFunc();
     } finally {
@@ -225,7 +222,6 @@ const Project = () => {
         setMessage(result.error || "Upload failed");
       }
     } catch (error) {
-      console.error("Upload error:", error);
       setMessage("Upload failed. Please try again.");
     } finally {
       setUploading(false);
@@ -309,7 +305,6 @@ const Project = () => {
         timeOutFunc();
       }
     } catch (error) {
-      console.error("Upload error:", error);
       setFileMessage("Upload failed. Please try again.");
       timeOutFunc();
     }
@@ -356,8 +351,6 @@ const Project = () => {
       window.URL.revokeObjectURL(url);
       document.body.removeChild(a);
     } catch (error) {
-      console.error("Error downloading file:", error);
-
       setFileMessage("Failed to download file");
     }
   };
@@ -384,7 +377,6 @@ const Project = () => {
       );
       timeOutFunc();
     } catch (error) {
-      console.error("Error downloading all files:", error);
       setFileMessage("Failed to download all files");
       timeOutFunc();
     }
@@ -427,7 +419,6 @@ const Project = () => {
 
       timeOutFunc();
     } catch (error) {
-      console.error("Error deleting file:", error);
       setFileMessage("Failed to delete file");
     }
   };
@@ -471,7 +462,6 @@ const Project = () => {
       const data = await response.json();
 
       if (!response.ok) {
-        console.error("Error removing collaborator:", data.message);
         setFileMessage("Failed to remove collaborator");
         timeOutFunc();
         return;
@@ -489,7 +479,6 @@ const Project = () => {
       setFileMessage("Collaborator removed successfully!");
       timeOutFunc();
     } catch (error) {
-      console.error("Network error:", error);
       setFileMessage("Failed to remove collaborator");
       timeOutFunc();
     }
@@ -512,7 +501,6 @@ const Project = () => {
       const data = await response.json();
 
       if (!response.ok) {
-        console.error("Error adding collaborator:", data.message);
         setFileMessage("Failed to add collaborator");
         timeOutFunc();
         return;
@@ -530,7 +518,6 @@ const Project = () => {
       setFileMessage("Collaborator added successfully!");
       timeOutFunc();
     } catch (error) {
-      console.error("Network error:", error);
       setFileMessage("Failed to add collaborator");
       timeOutFunc();
     }
@@ -593,7 +580,6 @@ const Project = () => {
         });
       }
     } catch (error) {
-      console.error("Error updating project:", error);
       setFileMessage("Failed to update project");
       timeOutFunc();
     }
